@@ -1,0 +1,6 @@
+{
+  "name": "TaskFlow",
+  "description": "Smart task and project management platform with real-time analytics, drag-and-drop Kanban boards, and secure JWT authentication.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
