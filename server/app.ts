@@ -7,6 +7,7 @@ import projectRoutes from './routes/projectRoutes.ts';
 import dashboardRoutes from './routes/dashboardRoutes.ts';
 import userRoutes from './routes/userRoutes.ts';
 import { errorHandler, notFoundHandler } from './middleware/errorMiddleware.ts';
+import { connectDatabase } from './config/db.ts';
 
 export function createApiApp(): express.Express {
   const app = express();
@@ -53,7 +54,8 @@ export function createApiApp(): express.Express {
       const allowed =
         isSameHost ||
         allowedOrigins.has(normalized) ||
-        normalized.endsWith('.run.app');
+        normalized.endsWith('.run.app') ||
+        normalized.endsWith('.vercel.app');
 
       callback(null, {
         origin: allowed,
@@ -75,6 +77,15 @@ export function createApiApp(): express.Express {
         timestamp: new Date().toISOString(),
       },
     });
+  });
+
+  app.use('/api', async (_req, _res, next) => {
+    try {
+      await connectDatabase();
+      next();
+    } catch (err) {
+      next(err);
+    }
   });
 
   app.use('/api/auth', authRoutes);

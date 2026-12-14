@@ -79,7 +79,10 @@ interface LocalDbSchema {
   tasks: TaskRecord[];
 }
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
+const DATA_DIR =
+  process.env.VERCEL === '1'
+    ? path.resolve('/tmp', 'taskflow-data')
+    : path.resolve(process.cwd(), 'data');
 const DATA_FILE = path.resolve(DATA_DIR, 'taskflow.local.json');
 
 let memoryDb: LocalDbSchema | null = null;

@@ -61,8 +61,19 @@ export function extractApiError(error: unknown): {
     const data = error.response?.data as
       | { message?: string; errors?: Record<string, string> }
       | undefined;
-    if (data?.message) {
+    if (data && typeof data === 'object' && typeof data.message === 'string') {
       return { message: data.message, fields: data.errors };
+    }
+    if (error.response?.status === 404) {
+      return {
+        message:
+          'Authentication service endpoint could not be reached. Please redeploy with the API routes enabled or configure VITE_API_BASE_URL.',
+      };
+    }
+    if (!error.response) {
+      return {
+        message: 'Unable to reach the server. Please check your internet connection and try again.',
+      };
     }
     if (error.message) {
       return { message: error.message };
